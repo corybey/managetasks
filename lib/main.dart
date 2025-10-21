@@ -13,6 +13,7 @@ class TaskApp extends StatefulWidget {
   State<TaskApp> createState() => _TaskAppState();
 }
 
+//Dark mode toggle added
 class _TaskAppState extends State<TaskApp> {
   bool _isDarkMode = false;
 
@@ -55,6 +56,7 @@ class Task {
   }
 }
 
+//Task list screen with persistent storage
 class TaskListScreen extends StatefulWidget {
   final VoidCallback onToggleTheme;
   final bool isDarkMode;
@@ -80,7 +82,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     _loadTasks();
   }
 
-  // 🔹 Load saved tasks
+  // Load saved tasks
   Future<void> _loadTasks() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString('tasks');
@@ -92,14 +94,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
     }
   }
 
-  // 🔹 Save tasks
+  // Save tasks
   Future<void> _saveTasks() async {
     final prefs = await SharedPreferences.getInstance();
     final encoded = jsonEncode(_tasks.map((t) => t.toJson()).toList());
     await prefs.setString('tasks', encoded);
   }
 
-  // 🔹 Add a new task
+  // Add a new task
   void _addTask() {
     if (_taskController.text.isEmpty) return;
     setState(() {
@@ -110,7 +112,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     });
   }
 
-  // 🔹 Toggle complete
+  // Toggle complete
   void _toggleTask(Task task) {
     setState(() {
       task.isCompleted = !task.isCompleted;
@@ -118,7 +120,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     });
   }
 
-  // 🔹 Delete task
+  // Delete task
   void _deleteTask(Task task) {
     setState(() {
       _tasks.remove(task);
@@ -126,7 +128,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     });
   }
 
-  // 🔹 Change priority
+  // Change priority
   void _changePriority(Task task, String newPriority) {
     setState(() {
       task.priority = newPriority;
@@ -135,7 +137,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     });
   }
 
-  // 🔹 Sort by priority: High > Medium > Low
+  // Sort by priority: High > Medium > Low
   void _sortTasks() {
     _tasks.sort((a, b) {
       int p(String val) {
@@ -159,6 +161,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
       appBar: AppBar(
         title: const Text('Task Manager'),
         actions: [
+          //dark mode button
           IconButton(
             icon: Icon(widget.isDarkMode ? Icons.light_mode : Icons.dark_mode),
             onPressed: widget.onToggleTheme,
@@ -169,7 +172,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // 🔹 Input Row
+            // Input Row
             Row(
               children: [
                 Expanded(
